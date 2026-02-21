@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Locations on the Map</title>
+    
+    <!-- Leaflet CSS -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="" />
+    
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="style.css">
+
+    <!-- Supabase JS -->
+    <script src="https://unpkg.com/@supabase/supabase-js@2"></script>
+</head>
+<body>
+
+    <header>
+        <div class="logo">
+            <i class="fa-solid fa-map-location-dot"></i> Locations on the Map
+        </div>
+        <div class="auth-container">
+            <div id="user-info" style="display: none;">
+                <span id="user-email"></span>
+                <button id="logout-btn" class="btn btn-secondary">Logout</button>
+            </div>
+            <div id="auth-forms">
+                <button id="login-toggle-btn" class="btn btn-primary">Login / Sign Up</button>
+            </div>
+        </div>
+    </header>
+
+    <div id="login-modal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal">&times;</span>
+            <h2>Welcome</h2>
+            <p>Enter your email to sign in or create an account</p>
+            <form id="login-form">
+                <input type="email" id="email" placeholder="Email" required>
+                <input type="password" id="password" placeholder="Password" required>
+                <button type="submit" class="btn btn-primary">Sign In</button>
+                <button type="button" id="signup-btn" class="btn btn-secondary">Sign Up</button>
+            </form>
+            <p id="auth-message"></p>
+        </div>
+    </div>
+
+    <main>
+        <div id="map"></div>
+        
+        <div id="sidebar">
+            <div class="sidebar-header">
+                <h3>My Locations</h3>
+                <!-- Filter or sort could go here -->
+            </div>
+            <div id="locations-list">
+                <!-- Location cards will be injected here -->
+                <div class="empty-state">
+                    Please login to view your locations.
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Modal for Editing Location -->
+    <div id="edit-modal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal">&times;</span>
+            <h2>Edit Location</h2>
+            <form id="edit-form">
+                <input type="hidden" id="edit-id">
+                <div class="form-group">
+                    <label>Title</label>
+                    <input type="text" id="edit-title" required>
+                </div>
+                <div class="form-group">
+                    <label>Description</label>
+                    <textarea id="edit-description" rows="3"></textarea>
+                </div>
+                <!-- Lat/Lng are usually fixed for a pin, but could be editable. Keeping them read-only for simplicity context -->
+                <button type="submit" class="btn btn-primary">Save Changes</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Leaflet JS -->
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+    
+    <!-- App Config & Logic -->
+    <script src="config.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
